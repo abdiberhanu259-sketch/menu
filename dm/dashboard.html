@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solina Menu - Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .status-badge {
+            background-color: #2ecc71;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <h2>📥 Solina Menu - የትዕዛዝ መቀበያ ዳሽቦርድ</h2>
+        <div class="orders-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>የደንበኛ ስም እና ዝርዝር</th>
+                        <th>ጠቅላላ ዋጋ</th>
+                        <th>ሁኔታ</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                    <!-- ኦርደሮች እዚህ ውስጥ በጃቫስክሪፕት ይገባሉ -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 1. የ Supabase ላይብረሪ ማገናኛ -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        // 2. የሱፓቤዝ ቁልፎች
+        const SUPABASE_URL = "https://elbaalaxowxypsulpipm.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_G4a1zPE1e8oKJCmsYdcPfw_1xIPhw";
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // 3. ከ Supabase ላይ ትዕዛዞችን አውርዶ ዳሽቦርዱ ላይ ማሳያ ኮድ
+        async function loadOrdersFromInternet() {
+            const { data: orders, error } = await supabase
+                .from('orders')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error("ዳታቤዝ መገናኘት አልቻለም:", error.message);
+                return;
+            }
+
+            const container = document.getElementById('orders-table-body');
+            if (!container) return;
+            
+            container.innerHTML = ''; 
+
+            orders.forEach(order => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${order.name}</strong></td>
+                    <td>${order.price}</td>
+                    <td><span class="status-badge">${order.status || 'የደረሰ'}</span></td>
+                `;
+                container.appendChild(tr);
+            });
+        }
+
+        // በየ 5 ሰከንዱ አዲስ ኦርደር መኖሩን በራሱ ያድሳል
+        setInterval(loadOrdersFromInternet, 5000);
+        window.onload = loadOrdersFromInternet;
+    </script>
+</body>
+</html>

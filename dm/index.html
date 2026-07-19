@@ -1,0 +1,443 @@
+[7/18/2026 6:35 PM] Abdi: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solina Coffee - Full Digital Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            color: #2d3748;
+            padding: 15px;
+            padding-bottom: 130px;
+        }
+
+        .menu-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+            padding-bottom: 20px;
+        }
+
+        .brand-header {
+            text-align: center;
+            padding: 40px 20px 25px 20px;
+            background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+        }
+
+        .brand-header h1 {
+            color: #dc3545;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-header p {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .category-section {
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .category-banner {
+            width: 100%;
+            height: 160px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+        }
+
+        .category-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+
+        .menu-list {
+            background: #fafbfe;
+            border-radius: 20px;
+            padding: 10px 15px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .item-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: #dc3545;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #cbd5e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: #f7f9fc;
+            border: none;
+            width: 35px;
+            height: 35px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #4a5568;
+            user-select: none;
+        }
+
+        .qty-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .qty-val {
+            width: 45px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d3748;
+            border: none;
+            background: transparent;
+            outline: none;
+        }
+
+        /* Chrome, Safari, Edge, Opera ላይ የቁጥር ቀስቶችን ለማጠፍ */
+        .qty-val::-webkit-outer-spin-button,
+        .qty-val::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .checkout-bar {
+            position: fixed;
+            bottom: 0;
+[7/18/2026 6:35 PM] Abdi: left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.08);
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            padding: 20px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-price-display {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1a202c;
+        }
+
+        .total-price-display span {
+            color: #dc3545;
+        }
+
+        .place-order-btn {
+            background: #ffc107;
+            color: #1a202c;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+            transition: all 0.2s;
+        }
+
+        .place-order-btn:hover {
+            background: #e0a800;
+        }
+    </style>
+</head>
+<body>
+
+<div class="menu-container">
+    <div class="brand-header">
+        <h1>SOLINA COFFEE</h1>
+        <p>Scan • Order • Enjoy</p>
+    </div>
+
+    <!-- 🍔 BURGERS & FAST FOOD -->
+    <div class="category-section">
+        <img class="category-banner" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop" alt="Fast Food">
+        <div class="category-title">🍔 Burgers & Fast Food</div>
+        <div class="menu-list">
+            <div class="menu-item" data-name="Beef Special Burger" data-price="595">
+                <div class="item-info"><span class="item-name">Beef Special Burger</span><span class="item-price">595 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Cheese Burger" data-price="425">
+                <div class="item-info"><span class="item-name">Cheese Burger</span><span class="item-price">425 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Chicken Burger" data-price="480">
+                <div class="item-info"><span class="item-name">Chicken Burger</span><span class="item-price">480 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Club Sandwich" data-price="380">
+                <div class="item-info"><span class="item-name">Club Sandwich</span><span class="item-price">380 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+[7/18/2026 6:35 PM] Abdi: </div>
+            </div>
+            <div class="menu-item" data-name="French Fries (ቺፕስ)" data-price="180">
+                <div class="item-info"><span class="item-name">French Fries (ቺፕስ)</span><span class="item-price">180 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🥘 TRADITIONAL FOODS -->
+    <div class="category-section">
+        <img class="category-banner" src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=600&auto=format&fit=crop" alt="Traditional">
+        <div class="category-title">🥘 Traditional Foods</div>
+        <div class="menu-list">
+            <div class="menu-item" data-name="Chechebesa" data-price="320">
+                <div class="item-info"><span class="item-name">Chechebesa</span><span class="item-price">320 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Special Chechebesa" data-price="390">
+                <div class="item-info"><span class="item-name">Special Chechebesa</span><span class="item-price">390 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Fetira" data-price="280">
+                <div class="item-info"><span class="item-name">Fetira</span><span class="item-price">280 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Foul (ፉል)" data-price="240">
+                <div class="item-info"><span class="item-name">Foul (ፉል)</span><span class="item-price">240 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ☕ HOT BEVERAGES -->
+    <div class="category-section">
+        <img class="category-banner" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&auto=format&fit=crop" alt="Coffee">
+        <div class="category-title">☕ Hot Beverages</div>
+        <div class="menu-list">
+            <div class="menu-item" data-name="Macchiato" data-price="70">
+                <div class="item-info"><span class="item-name">Macchiato</span><span class="item-price">70 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+[7/18/2026 6:35 PM] Abdi: <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Cafe Latte" data-price="90">
+                <div class="item-info"><span class="item-name">Cafe Latte</span><span class="item-price">90 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Black Coffee" data-price="50">
+                <div class="item-info"><span class="item-name">Black Coffee</span><span class="item-price">50 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Milk Tea (የወተት ሻይ)" data-price="60">
+                <div class="item-info"><span class="item-name">Milk Tea (የወተት ሻይ)</span><span class="item-price">60 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Hot Chocolate" data-price="110">
+                <div class="item-info"><span class="item-name">Hot Chocolate</span><span class="item-price">110 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🍹 COLD DRINKS & JUICES -->
+    <div class="category-section">
+        <img class="category-banner" src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&auto=format&fit=crop" alt="Juice">
+        <div class="category-title">🍹 Cold Drinks & Juices</div>
+        <div class="menu-list">
+            <div class="menu-item" data-name="Avocado Juice" data-price="180">
+                <div class="item-info"><span class="item-name">Avocado Juice</span><span class="item-price">180 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Mango Juice" data-price="160">
+                <div class="item-info"><span class="item-name">Mango Juice</span><span class="item-price">160 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+[7/18/2026 6:35 PM] Abdi: <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Spris Juice" data-price="170">
+                <div class="item-info"><span class="item-name">Spris Juice</span><span class="item-price">170 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Soft Drink" data-price="60">
+                <div class="item-info"><span class="item-name">Soft Drink</span><span class="item-price">60 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Water (ውሃ)" data-price="40">
+                <div class="item-info"><span class="item-name">Water (ውሃ)</span><span class="item-price">40 ETB</span></div>
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                    <input type="number" class="qty-val" value="0" min="0" oninput="manualInput(this)">
+                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STICKY CHECKOUT BAR -->
+<div class="checkout-bar">
+    <div class="total-price-display">Total: <span id="cart-total">0 ETB</span></div>
+    <button class="place-order-btn" onclick="submitFinalOrder()">Place Order</button>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    // 1. የሱፓቤዝ ቁልፎች (አሁን በትክክል በስክሪፕቱ ውስጥ ገብተዋል)
+    const SUPABASE_URL = "https://elbaalaxowxypsulpipm.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_G4a1zPE1e8oKJCmsYdcPfw_1xIPhw";
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // 2. የኦርደር መላኪያ ኮድ
+    async function submitFinalOrder() {
+        const orderItems = [];
+        let totalAmount = 0;
+
+        document.querySelectorAll('.menu-item').forEach(item => {
+            const name = item.getAttribute('data-name');
+            const price = parseInt(item.getAttribute('data-price')) || 0;
+            const qty = parseInt(item.querySelector('.qty-val').value) || 0;
+
+            if (qty > 0) {
+                orderItems.push(${name} (${qty}x));
+                totalAmount += price * qty;
+            }
+        });
+
+        if (orderItems.length === 0) {
+            alert("እባክህ መጀመሪያ ምግብ መርጠህ ብዛት ጨምር!");
+            return;
+        }
+
+        // መረጃውን ቀጥታ ወደ Supabase መላክ
+        const { data, error } = await supabase
+            .from('orders')
+            .insert([
+                { name: orderItems.join(', '), price: totalAmount + " ETB", status: 'Pending' }
+            ]);
+
+        if (error) {
+            alert("ስህተት ተፈጥሯል፦ " + error.message);
+        } else {
+            alert("ትዕዛዝህ በኢንተርኔት በተሳካ ሁኔታ ተልኳል!");
+            document.querySelectorAll('.qty-val').forEach(input => input.value = 0);
+            updateTotal();
+        }
+    }
+</script>
